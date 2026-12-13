@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      responses:
+        '200': {description: Service is running}
+  /orders:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId, itemId, qty]
+              properties:
+                userId: {type: integer, minimum: 1}
+                itemId: {type: integer, minimum: 1}
+                qty: {type: integer, minimum: 1}
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: {type: integer}
+        '400': {description: Invalid input}

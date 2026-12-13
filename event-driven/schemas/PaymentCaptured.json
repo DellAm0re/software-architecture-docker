@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaymentCaptured",
+  "type": "object",
+  "required": [
+    "type",
+    "orderId",
+    "ts",
+    "amount"
+  ],
+  "properties": {
+    "type": {
+      "const": "PaymentCaptured"
+    },
+    "orderId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    }
+  },
+  "additionalProperties": false
+}

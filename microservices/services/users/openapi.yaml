@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: Users API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      responses:
+        '200': {description: Service is running}
+  /users/{id}:
+    get:
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200':
+          description: User
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, email]
+                properties:
+                  id: {type: integer}
+                  email: {type: string, format: email}
+        '404': {description: User not found}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EmailSent",
+  "type": "object",
+  "required": [
+    "type",
+    "orderId",
+    "ts",
+    "to"
+  ],
+  "properties": {
+    "type": {
+      "const": "EmailSent"
+    },
+    "orderId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "to": {
+      "type": "string",
+      "format": "email"
+    }
+  },
+  "additionalProperties": false
+}
