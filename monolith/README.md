@@ -18,4 +18,4 @@ docker compose down
 | POST | /products | 201 або 400 |
 | GET | /products | 200 |
 
-POST приймає JSON з name і price. Ціна має бути більшою за нуль, довжина імені — від 1 до 100 символів. Міграція виконується при старті API. Дані зберігаються у volume db-data. Локальні тести: `python -m pytest -q` (залежності у requirements.txt).
+POST приймає JSON з name і price. Ціна має бути більшою за нуль, довжина імені — від 1 до 100 символів. Міграція виконується при старті API. Дані зберігаються у volume db-data. Локальні тести: `python -m pytest -q`.
